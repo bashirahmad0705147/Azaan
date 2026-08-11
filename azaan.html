@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اذان</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:linear-gradient(160deg,#063b2d,#0b7958);
+  color:white;
+}
+.app{
+  max-width:500px;
+  margin:auto;
+  padding:25px 18px;
+}
+header{
+  text-align:center;
+  padding:20px;
+}
+header div{font-size:50px}
+h1{font-size:36px;margin:10px}
+.box,.prayer{
+  background:rgba(255,255,255,.13);
+  border-radius:20px;
+  padding:20px;
+  margin:12px 0;
+}
+.clock{
+  text-align:center;
+  font-size:42px;
+  font-weight:bold;
+  direction:ltr;
+}
+.date{text-align:center;margin-top:10px}
+.prayer{
+  display:flex;
+  justify-content:space-between;
+  font-size:20px;
+}
+.time{direction:ltr;font-weight:bold}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+<div>🕌</div>
+<h1>اذان</h1>
+<p>د لمانځه وختونه</p>
+</header>
+
+<div class="box">
+<div class="clock" id="clock">00:00:00</div>
+<div class="date" id="date"></div>
+</div>
+
+<div class="prayer">
+<span>🌅 فجر</span>
+<span class="time">05:00</span>
+</div>
+
+<div class="prayer">
+<span>☀️ ظهر</span>
+<span class="time">12:30</span>
+</div>
+
+<div class="prayer">
+<span>🌤️ عصر</span>
+<span class="time">16:00</span>
+</div>
+
+<div class="prayer">
+<span>🌇 مغرب</span>
+<span class="time">19:00</span>
+</div>
+
+<div class="prayer">
+<span>🌙 عشاء</span>
+<span class="time">20:30</span>
+</div>
+
+</div>
+
+<script>
+function clock(){
+ const n=new Date();
+
+ document.getElementById("clock").innerText =
+ n.toLocaleTimeString("ps-AF");
+
+ document.getElementById("date").innerText =
+ n.toLocaleDateString("ps-AF",{
+  weekday:"long",
+  year:"numeric",
+  month:"long",
+  day:"numeric"
+ });
+}
+
+clock();
+setInterval(clock,1000);
+</script>
+
+</body>
+</html>
